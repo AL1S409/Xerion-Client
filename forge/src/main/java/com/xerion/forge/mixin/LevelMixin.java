@@ -28,21 +28,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Level.class)
 abstract class LevelMixin {
-    @Inject(method = "m_46722_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getRainLevel", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hideRainLevel(float partialTick, CallbackInfoReturnable<Float> cir) {
         if (NoWeatherService.hideAllPrecipitation()) {
             cir.setReturnValue(0.0f);
         }
     }
 
-    @Inject(method = "m_46661_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getThunderLevel", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hideThunderLevel(float partialTick, CallbackInfoReturnable<Float> cir) {
         if (NoWeatherService.hideThunder()) {
             cir.setReturnValue(0.0f);
         }
     }
 
-    @Inject(method = "m_46468_", at = @At("RETURN"), cancellable = true, require = 0)
+    @Inject(method = "getDayTime", at = @At("RETURN"), cancellable = true, require = 0)
     private void xerion$timeChangerDayTime(CallbackInfoReturnable<Long> cir) {
         cir.setReturnValue(TimeChangerService.dayTime(cir.getReturnValue()));
     }

@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(JoinMultiplayerScreen.class)
 public interface JoinMultiplayerScreenAccessor {
-    @Accessor("f_99676_")
+    @Accessor("lastScreen")
     Screen xerion$getLastScreen();
 }

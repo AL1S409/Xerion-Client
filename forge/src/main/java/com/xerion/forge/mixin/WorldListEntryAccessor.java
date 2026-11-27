@@ -8,9 +8,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(WorldSelectionList.WorldListEntry.class)
 public interface WorldListEntryAccessor {
-    @Accessor("f_101695_")
+    @Accessor("summary")
     LevelSummary xerion$getSummary();
 
-    @Accessor("f_101698_")
+    @Accessor("icon")
     FaviconTexture xerion$getIcon();
 }

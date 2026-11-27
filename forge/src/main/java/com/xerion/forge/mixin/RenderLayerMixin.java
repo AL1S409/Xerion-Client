@@ -41,8 +41,8 @@ abstract class RenderLayerMixin {
     private static final ThreadLocal<LivingEntity> MULTILOADERSETTINGS_LAYER_ENTITY = new ThreadLocal<>();
     private static final ThreadLocal<ResourceLocation> MULTILOADERSETTINGS_LAYER_TEXTURE = new ThreadLocal<>();
 
-    @ModifyArg(method = "m_117376_", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/renderer/MultiBufferSource;m_6299_(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"),
+    @ModifyArg(method = "renderColoredCutoutModel", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"),
             index = 0, require = 0)
     private static RenderType xerion$replaceLayerRenderType(RenderType original) {
         LivingEntity entity = MULTILOADERSETTINGS_LAYER_ENTITY.get();
@@ -74,8 +74,8 @@ abstract class RenderLayerMixin {
         return ChamsRenderTypes.visible(texture, material, profile.visibleColor(entity));
     }
 
-    @ModifyArg(method = "m_117376_", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/model/EntityModel;m_7695_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"),
+    @ModifyArg(method = "renderColoredCutoutModel", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"),
             index = 7, require = 0)
     private static float xerion$localTransparencyLayerAlpha(float original) {
         LivingEntity entity = MULTILOADERSETTINGS_LAYER_ENTITY.get();
@@ -85,7 +85,7 @@ abstract class RenderLayerMixin {
         return original;
     }
 
-    @org.spongepowered.asm.mixin.injection.Inject(method = "m_117376_", at = @At("HEAD"), require = 0)
+    @org.spongepowered.asm.mixin.injection.Inject(method = "renderColoredCutoutModel", at = @At("HEAD"), require = 0)
     private static void xerion$beginLayerEntity(net.minecraft.client.model.EntityModel<?> model,
                                                            ResourceLocation texture,
                                                            com.mojang.blaze3d.vertex.PoseStack poseStack,
@@ -100,7 +100,7 @@ abstract class RenderLayerMixin {
         MULTILOADERSETTINGS_LAYER_TEXTURE.set(texture);
     }
 
-    @org.spongepowered.asm.mixin.injection.Inject(method = "m_117376_", at = @At("RETURN"), require = 0)
+    @org.spongepowered.asm.mixin.injection.Inject(method = "renderColoredCutoutModel", at = @At("RETURN"), require = 0)
     private static void xerion$endLayerEntity(net.minecraft.client.model.EntityModel<?> model,
                                                          ResourceLocation texture,
                                                          com.mojang.blaze3d.vertex.PoseStack poseStack,

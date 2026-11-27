@@ -28,9 +28,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(LevelRenderer.class)
 public interface LevelRendererAccessor {
-    @Accessor("f_109412_")
+    @Accessor("entityEffect")
     PostChain xerion$getEntityEffect();
 
-    @Accessor("f_109411_")
+    @Accessor("entityTarget")
     RenderTarget xerion$getEntityTarget();
 }

@@ -1,5 +1,6 @@
 plugins {
     id 'net.minecraftforge.gradle' version "${forge_gradle_version}"
+    id 'org.spongepowered.mixin' version '0.7.38'
 }
 
 base {
@@ -12,6 +13,10 @@ minecraft {
     runs {
         client {
             workingDirectory project.file('run')
+            property 'legacyClassPath.file', '{runtime_classpath_file}'
+            args '--mixin.config', 'xerion.forge.mixins.json'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             ideaModule "${rootProject.name}.${project.name}.main"
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
@@ -19,10 +24,16 @@ minecraft {
             mods {
                 "${mod_id}" {
                     source sourceSets.main
+                    source project(':common').sourceSets.main
                 }
             }
         }
     }
+}
+
+mixin {
+    add sourceSets.main, 'xerion.forge.refmap.json'
+    defaultObfuscationEnv 'searge'
 }
 
 configurations {
@@ -36,7 +47,8 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation project(':common')
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly project(':common')
     embedded 'javazoom:jlayer:1.0.1'
 
     // Optional mod integrations are compiled against the exact versions the runtime targets.

@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ServerSelectionList.OnlineServerEntry.class)
 public interface ServerListOnlineEntryAccessor {
-    @Accessor("f_99860_")
+    @Accessor("icon")
     FaviconTexture xerion$getIcon();
 }

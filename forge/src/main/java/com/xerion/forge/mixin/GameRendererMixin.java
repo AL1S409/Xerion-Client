@@ -37,7 +37,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
-    @Inject(method = "m_109087_", at = @At("RETURN"), require = 0)
+    @Inject(method = "pick", at = @At("RETURN"), require = 0)
     private void xerion$overrideCombatPick(float partialTick, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
         EntityHitResult result = CombatRaycast.pick(minecraft, partialTick);
@@ -46,7 +46,7 @@ abstract class GameRendererMixin {
         }
     }
 
-    @Inject(method = "m_109141_", at = @At("RETURN"), cancellable = true, require = 0)
+    @Inject(method = "getFov", at = @At("RETURN"), cancellable = true, require = 0)
     private void xerion$applyZoomFov(Camera camera, float partialTick, boolean useFovSetting,
                                                CallbackInfoReturnable<Double> cir) {
         if (ZoomState.rendering() && useFovSetting) {
@@ -54,14 +54,14 @@ abstract class GameRendererMixin {
         }
     }
 
-    @Inject(method = "m_280083_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "renderConfusionOverlay", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hideNauseaOverlay(GuiGraphics graphics, float strength, CallbackInfo ci) {
         if (AntiBlindnessService.hideNausea()) {
             ci.cancel();
         }
     }
 
-    @Inject(method = "m_253088_", at = @At("RETURN"), require = 0)
+    @Inject(method = "getProjectionMatrix", at = @At("RETURN"), require = 0)
     private void xerion$applyAspectRatio(double fov, CallbackInfoReturnable<Matrix4f> cir) {
         if (!VisualSettings.aspectRatioEnabled()) {
             return;
@@ -78,10 +78,10 @@ abstract class GameRendererMixin {
     }
 
     @Redirect(
-            method = "m_253088_",
+            method = "getProjectionMatrix",
             at = @At(
                     value = "INVOKE",
-                    target = "Lcom/mojang/blaze3d/platform/Window;m_85441_()I"
+                    target = "Lcom/mojang/blaze3d/platform/Window;getWidth()I"
             ),
             require = 0
     )

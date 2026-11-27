@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "com.xerion.forge.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "xerion.forge.refmap.json",
   "client": [
     "BlockMixin",
     "BlockCollisionsMixin",

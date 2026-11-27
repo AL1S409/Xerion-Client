@@ -9,9 +9,9 @@ import java.nio.file.Path;
 
 @Mixin(PackSelectionScreen.class)
 public interface PackSelectionScreenAccessor {
-    @Accessor("f_99973_")
+    @Accessor("model")
     PackSelectionModel xerion$getModel();
 
-    @Accessor("f_99979_")
+    @Accessor("packDir")
     Path xerion$getPackDirectory();
 }

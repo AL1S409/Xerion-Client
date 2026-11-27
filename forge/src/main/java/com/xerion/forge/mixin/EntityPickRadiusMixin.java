@@ -36,7 +36,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
 abstract class EntityPickRadiusMixin {
-    @Inject(method = "m_6143_", at = @At("RETURN"), cancellable = true, require = 0)
+    @Inject(method = "getPickRadius", at = @At("RETURN"), cancellable = true, require = 0)
     private void xerion$expandPickRadius(CallbackInfoReturnable<Float> cir) {
         if (!HitboxPickContext.active() || !CombatSettings.hitboxesEnabled()) {
             return;

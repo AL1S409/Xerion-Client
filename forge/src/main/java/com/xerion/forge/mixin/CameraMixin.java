@@ -33,19 +33,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Camera.class)
 abstract class CameraMixin {
     @Shadow
-    protected abstract void m_90581_(Vec3 position);
+    protected abstract void setPosition(Vec3 position);
 
     @Shadow
-    protected abstract void m_90572_(float yaw, float pitch);
+    protected abstract void setRotation(float yaw, float pitch);
 
-    @Inject(method = "m_90575_", at = @At("RETURN"), require = 0)
+    @Inject(method = "setup", at = @At("RETURN"), require = 0)
     private void xerion$applyFreecamPosition(BlockGetter level, Entity entity, boolean detached,
                                                        boolean thirdPersonReverse, float partialTick,
                                                        CallbackInfo ci) {
         Vec3 position = FreecamService.renderCameraPosition();
         if (position != null) {
-            m_90581_(position);
-            m_90572_(FreecamService.cameraYaw(), FreecamService.cameraPitch());
+            setPosition(position);
+            setRotation(FreecamService.cameraYaw(), FreecamService.cameraPitch());
         }
     }
 }

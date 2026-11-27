@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(Connection.class)
 public interface ConnectionAccessor {
-    // net.minecraft.network.Connection#channel -> SRG f_129468_ (production runtime uses SRG names)
-    @Accessor("f_129468_")
+    // Remapped to SRG for production by xerion.forge.refmap.json.
+    @Accessor("channel")
     Channel xerion$channel();
 }

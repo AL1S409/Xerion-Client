@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
 abstract class MinecraftMixin {
-    @Inject(method = "m_91314_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$forceChamsOutline(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (ChamsRenderContext.outlineMaskRender() && ChamsGlow.shouldGlow(entity)) {
             cir.setReturnValue(true);

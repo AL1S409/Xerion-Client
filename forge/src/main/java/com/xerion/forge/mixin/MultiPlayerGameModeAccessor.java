@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(MultiPlayerGameMode.class)
 public interface MultiPlayerGameModeAccessor {
-    @Accessor("f_105195_")
+    @Accessor("destroyDelay")
     void xerion$setDestroyDelay(int value);
 
-    @Accessor("f_105195_")
+    @Accessor("destroyDelay")
     int xerion$destroyDelay();
 }

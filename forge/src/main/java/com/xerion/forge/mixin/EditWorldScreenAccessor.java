@@ -8,9 +8,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(EditWorldScreen.class)
 public interface EditWorldScreenAccessor {
-    @Accessor("f_101247_")
+    @Accessor("callback")
     BooleanConsumer xerion$getCallback();
 
-    @Accessor("f_101249_")
+    @Accessor("levelAccess")
     LevelStorageSource.LevelStorageAccess xerion$getLevelAccess();
 }

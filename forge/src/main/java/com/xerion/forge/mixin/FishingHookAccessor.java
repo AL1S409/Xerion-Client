@@ -27,12 +27,12 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(FishingHook.class)
 public interface FishingHookAccessor {
-    @Accessor("f_37099_")
+    @Accessor("biting")
     boolean xerion$isBiting();
 
-    @Accessor("f_37089_")
+    @Accessor("nibble")
     int xerion$getNibble();
 
-    @Accessor("f_37094_")
+    @Accessor("hookedIn")
     Entity xerion$getHookedIn();
 }

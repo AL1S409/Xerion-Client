@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ClientPacketListener.class)
 public interface ClientPacketListenerAccessor {
-    // net.minecraft.client.multiplayer.ClientPacketListener#connection -> SRG f_104885_
-    @Accessor("f_104885_")
+    // Remapped to SRG for production by xerion.forge.refmap.json.
+    @Accessor("connection")
     Connection xerion$connection();
 }

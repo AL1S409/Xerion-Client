@@ -37,7 +37,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientPacketListener.class)
 abstract class PacketListenerMixin {
-    @Inject(method = "m_8048_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "handleSetEntityMotion", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$scaleLocalPlayerVelocity(ClientboundSetEntityMotionPacket packet, CallbackInfo ci) {
         if (!CombatSettings.velocityEnabled()) {
             return;
@@ -71,7 +71,7 @@ abstract class PacketListenerMixin {
         ci.cancel();
     }
 
-    @Inject(method = "m_5682_(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
+    @Inject(method = "handleMovePlayer(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
             at = @At("HEAD"), require = 0)
     private void xerion$trackServerCorrection(ClientboundPlayerPositionPacket packet, CallbackInfo ci) {
         BypassProtocolService.onServerCorrection(packet);
@@ -80,7 +80,7 @@ abstract class PacketListenerMixin {
         SpeedModeService.onServerCorrection();
     }
 
-    @Inject(method = "m_5682_(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
+    @Inject(method = "handleMovePlayer(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
             at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$cancelStuckCorrection(ClientboundPlayerPositionPacket packet, CallbackInfo ci) {
         if (StuckService.shouldCancelCorrection()) {
@@ -88,13 +88,13 @@ abstract class PacketListenerMixin {
         }
     }
 
-    @Inject(method = "m_5682_(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
+    @Inject(method = "handleMovePlayer(Lnet/minecraft/network/protocol/game/ClientboundPlayerPositionPacket;)V",
             at = @At("TAIL"), require = 0)
     private void xerion$restoreServerCorrectionRotation(ClientboundPlayerPositionPacket packet, CallbackInfo ci) {
         NoRotateService.restore();
     }
 
-    @Inject(method = "m_5980_", at = @At("HEAD"), require = 0)
+    @Inject(method = "handleOpenScreen", at = @At("HEAD"), require = 0)
     private void xerion$trackDisablerInventoryOpen(ClientboundOpenScreenPacket packet, CallbackInfo ci) {
         DisablerService.onInventoryOpened();
     }

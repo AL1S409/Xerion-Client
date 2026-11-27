@@ -29,6 +29,6 @@ import java.util.List;
 
 @Mixin(PostChain.class)
 public interface PostChainAccessor {
-    @Accessor("f_110009_")
+    @Accessor("passes")
     List<PostPass> xerion$getPasses();
 }

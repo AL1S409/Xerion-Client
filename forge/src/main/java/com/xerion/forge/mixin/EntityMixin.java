@@ -41,7 +41,7 @@ abstract class EntityMixin {
     private static final double SAFE_WALK_STEP = 0.05D;
     private static final double SAFE_WALK_GROUND_PROBE = 0.08D;
 
-    @Inject(method = "m_19876_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$chamsOutlineColor(CallbackInfoReturnable<Integer> cir) {
         Entity entity = (Entity) (Object) this;
         if (ChamsGlow.shouldGlow(entity)) {
@@ -49,14 +49,14 @@ abstract class EntityMixin {
         }
     }
 
-    @Inject(method = "m_19884_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "turn", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$freecamTurn(double yawDelta, double pitchDelta, CallbackInfo ci) {
         if (FreecamService.handleTurn((Entity) (Object) this, yawDelta, pitchDelta)) {
             ci.cancel();
         }
     }
 
-    @ModifyVariable(method = "m_6478_", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
+    @ModifyVariable(method = "move", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
     private Vec3 xerion$safeWalkMove(Vec3 movement, MoverType moverType) {
         Entity entity = (Entity) (Object) this;
         if (!(entity instanceof LocalPlayer player)) {
@@ -71,7 +71,7 @@ abstract class EntityMixin {
         return adjusted;
     }
 
-    @ModifyVariable(method = "m_7601_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V",
+    @ModifyVariable(method = "makeStuckInBlock(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 1, require = 0)
     private Vec3 xerion$fastWebMotion(Vec3 motion, BlockState state) {
         return FastWebService.modifyStuckMotion(state, motion);

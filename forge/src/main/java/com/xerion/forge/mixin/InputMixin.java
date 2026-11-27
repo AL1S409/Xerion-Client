@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Input.class)
 abstract class InputMixin {
-    @Inject(method = "m_108577_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "hasForwardImpulse", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$allowOmniForwardImpulse(CallbackInfoReturnable<Boolean> cir) {
         if (!VisualSettings.keepSprintEnabled()) {
             return;

@@ -10,12 +10,12 @@ import java.util.function.Consumer;
 
 @Mixin(ExperimentsScreen.class)
 public interface ExperimentsScreenAccessor {
-    @Accessor("f_268615_")
+    @Accessor("parent")
     Screen xerion$getParent();
 
-    @Accessor("f_268626_")
+    @Accessor("packRepository")
     PackRepository xerion$getPackRepository();
 
-    @Accessor("f_268670_")
+    @Accessor("output")
     Consumer<PackRepository> xerion$getOutput();
 }

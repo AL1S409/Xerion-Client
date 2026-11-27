@@ -48,9 +48,9 @@ abstract class LivingEntityRendererMixin {
     private static final ThreadLocal<LivingEntity> MULTILOADERSETTINGS_RENDER_ENTITY = new ThreadLocal<>();
 
     @Shadow
-    protected EntityModel<LivingEntity> f_115290_;
+    protected EntityModel<LivingEntity> model;
 
-    @Inject(method = "m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("HEAD"), require = 0)
     private void xerion$beginRenderEntity(LivingEntity entity,
                                                      float entityYaw,
@@ -62,7 +62,7 @@ abstract class LivingEntityRendererMixin {
         MULTILOADERSETTINGS_RENDER_ENTITY.set(entity);
     }
 
-    @Inject(method = "m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("RETURN"), require = 0)
     private void xerion$endRenderEntity(LivingEntity entity,
                                                    float entityYaw,
@@ -74,9 +74,9 @@ abstract class LivingEntityRendererMixin {
         MULTILOADERSETTINGS_RENDER_ENTITY.remove();
     }
 
-    @Inject(method = "m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7225_(Lnet/minecraft/world/entity/LivingEntity;ZZZ)Lnet/minecraft/client/renderer/RenderType;"),
+                    target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;getRenderType(Lnet/minecraft/world/entity/LivingEntity;ZZZ)Lnet/minecraft/client/renderer/RenderType;"),
             require = 0)
     private void xerion$renderBehindWallsBeforeVisible(LivingEntity entity,
                                                                   float entityYaw,
@@ -110,11 +110,11 @@ abstract class LivingEntityRendererMixin {
         ResourceLocation texture = entityTexture(entity);
         var consumer = bufferSource.getBuffer(ChamsRenderTypes.throughWalls(texture, material, color));
         int light = ChamsRenderTypes.fullBright(material) ? net.minecraft.client.renderer.LightTexture.FULL_BRIGHT : packedLight;
-        f_115290_.renderToBuffer(poseStack, consumer, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+        model.renderToBuffer(poseStack, consumer, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
                 1.0f, 1.0f, 1.0f, 1.0f);
     }
 
-    @Inject(method = "m_7225_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$replaceVisibleModelMaterial(LivingEntity entity,
                                                                boolean bodyVisible,
                                                                boolean translucent,
@@ -154,9 +154,9 @@ abstract class LivingEntityRendererMixin {
         cir.setReturnValue(ChamsRenderTypes.visible(texture, material, profile.visibleColor(entity)));
     }
 
-    @ModifyArg(method = "m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    @ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/model/EntityModel;m_7695_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"),
+                    target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"),
             index = 7,
             require = 0)
     private float xerion$localTransparencyAlpha(float original) {

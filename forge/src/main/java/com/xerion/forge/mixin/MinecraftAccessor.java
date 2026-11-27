@@ -27,12 +27,12 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(Minecraft.class)
 public interface MinecraftAccessor {
-    @Accessor("f_91011_")
+    @Accessor("rightClickDelay")
     int xerion$getRightClickDelay();
 
-    @Accessor("f_91011_")
+    @Accessor("rightClickDelay")
     void xerion$setRightClickDelay(int value);
 
-    @Accessor("f_90991_")
+    @Accessor("timer")
     Timer xerion$timer();
 }

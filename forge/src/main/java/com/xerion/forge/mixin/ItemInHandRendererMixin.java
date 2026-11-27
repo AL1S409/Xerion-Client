@@ -42,9 +42,9 @@ abstract class ItemInHandRendererMixin {
     private boolean xerion$blockingAnimation;
 
     @Shadow
-    protected abstract void m_109335_(PoseStack poseStack, HumanoidArm arm, float swingProgress);
+    protected abstract void applyItemArmAttackTransform(PoseStack poseStack, HumanoidArm arm, float swingProgress);
 
-    @Inject(method = "m_109371_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$cancelArmWithItemDuringZoom(AbstractClientPlayer player,
                                                                float partialTicks,
                                                                float pitch,
@@ -62,7 +62,7 @@ abstract class ItemInHandRendererMixin {
         }
     }
 
-    @Inject(method = "m_109371_", at = @At("HEAD"), require = 0)
+    @Inject(method = "renderArmWithItem", at = @At("HEAD"), require = 0)
     private void xerion$cacheKillAuraBlockAnimation(AbstractClientPlayer player,
                                                                float partialTicks,
                                                                float pitch,
@@ -79,10 +79,10 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Inject(
-            method = "m_109371_",
+            method = "renderArmWithItem",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;m_269530_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
             ),
             require = 0
     )
@@ -116,7 +116,7 @@ abstract class ItemInHandRendererMixin {
         poseStack.scale(scale, scale, scale);
     }
 
-    @Inject(method = "m_109371_", at = @At("RETURN"), require = 0)
+    @Inject(method = "renderArmWithItem", at = @At("RETURN"), require = 0)
     private void xerion$clearKillAuraBlockAnimation(AbstractClientPlayer player,
                                                                float partialTicks,
                                                                float pitch,
@@ -132,10 +132,10 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Redirect(
-            method = "m_109371_",
+            method = "renderArmWithItem",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;m_109335_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V"
+                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;applyItemArmAttackTransform(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V"
             ),
             require = 0
     )
@@ -144,15 +144,15 @@ abstract class ItemInHandRendererMixin {
                                                                 HumanoidArm arm,
                                                                 float swingProgress) {
         if (!xerion$blockingAnimation) {
-            m_109335_(poseStack, arm, swingProgress);
+            applyItemArmAttackTransform(poseStack, arm, swingProgress);
         }
     }
 
     @ModifyArg(
-            method = "m_109371_",
+            method = "renderArmWithItem",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;m_269530_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
             ),
             index = 5,
             require = 0
@@ -162,7 +162,7 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Inject(
-            method = "m_109346_",
+            method = "renderPlayerArm",
             at = @At("HEAD"),
             require = 0
     )
@@ -177,7 +177,7 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Inject(
-            method = "m_109346_",
+            method = "renderPlayerArm",
             at = @At("RETURN"),
             require = 0
     )
@@ -192,7 +192,7 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Inject(
-            method = "m_109361_",
+            method = "renderMapHand",
             at = @At("HEAD"),
             require = 0
     )
@@ -205,7 +205,7 @@ abstract class ItemInHandRendererMixin {
     }
 
     @Inject(
-            method = "m_109361_",
+            method = "renderMapHand",
             at = @At("RETURN"),
             require = 0
     )

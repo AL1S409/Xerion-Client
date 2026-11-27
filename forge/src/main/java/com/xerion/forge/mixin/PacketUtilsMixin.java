@@ -38,7 +38,8 @@ abstract class PacketUtilsMixin {
      * netty thread, so inbound blockage and the velocity buffer have to be
      * applied here, where cancelling really stops the vanilla handler body.
      */
-    @Inject(method = "m_263899_(Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/protocol/Packet;)V",
+    @SuppressWarnings("target") // Synthetic lambda is absent from the annotation processor's source model.
+    @Inject(method = "lambda$ensureRunningOnSameThread$0(Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/protocol/Packet;)V",
             at = @At("HEAD"), cancellable = true, require = 0)
     private static void xerion$captureInbound(PacketListener listener, Packet<?> packet, CallbackInfo ci) {
         FakeLagService.onInbound(packet);
@@ -52,7 +53,7 @@ abstract class PacketUtilsMixin {
         }
     }
 
-    @Inject(method = "m_131363_(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/util/thread/BlockableEventLoop;)V",
+    @Inject(method = "ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/util/thread/BlockableEventLoop;)V",
             at = @At("HEAD"), cancellable = true, require = 0)
     private static void xerion$packetIntercept(Packet<?> packet, PacketListener listener,
                                                BlockableEventLoop<?> executor, CallbackInfo ci) {

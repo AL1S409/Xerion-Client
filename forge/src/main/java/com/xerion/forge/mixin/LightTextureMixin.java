@@ -37,10 +37,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class LightTextureMixin {
     @Final
     @Shadow
-    private NativeImage f_109871_;
+    private NativeImage lightPixels;
 
-    @Inject(method = "m_109881_",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/DynamicTexture;m_117985_()V"),
+    @Inject(method = "updateLightTexture",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/DynamicTexture;upload()V"),
             require = 0)
     private void xerion$applyFullbrightLightTexture(float partialTick, CallbackInfo ci) {
         if (!VisualSettings.fullbrightEnabled() || !"Gamma".equals(VisualSettings.fullbrightMode())) {
@@ -52,20 +52,20 @@ abstract class LightTextureMixin {
         }
         for (int y = 0; y < 16; y++) {
             for (int x = 0; x < 16; x++) {
-                int color = f_109871_.getPixelRGBA(x, y);
-                f_109871_.setPixelRGBA(x, y, brighten(color, strength));
+                int color = lightPixels.getPixelRGBA(x, y);
+                lightPixels.setPixelRGBA(x, y, brighten(color, strength));
             }
         }
     }
 
-    @Inject(method = "m_234319_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getDarknessGamma", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hideDarknessGamma(float partialTick, CallbackInfoReturnable<Float> cir) {
         if (AmbienceService.hideDarknessPulse() || AntiBlindnessService.hideEffect(MobEffects.DARKNESS)) {
             cir.setReturnValue(0.0f);
         }
     }
 
-    @Inject(method = "m_234312_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "calculateDarknessScale", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hideDarknessScale(LivingEntity entity, float darknessGamma, float partialTick,
                                                      CallbackInfoReturnable<Float> cir) {
         if (AmbienceService.hideDarknessPulse() || AntiBlindnessService.hideEffect(MobEffects.DARKNESS)) {

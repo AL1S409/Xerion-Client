@@ -32,7 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyboardInput.class)
 abstract class KeyboardInputMixin {
-    @Inject(method = "m_214106_", at = @At("TAIL"), require = 0)
+    @Inject(method = "tick", at = @At("TAIL"), require = 0)
     private void xerion$scaffoldTellyJump(boolean slowDown, float movementMultiplier, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;

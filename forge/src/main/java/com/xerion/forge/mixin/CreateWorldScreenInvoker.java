@@ -7,12 +7,12 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(CreateWorldScreen.class)
 public interface CreateWorldScreenInvoker {
-    @Invoker("m_100972_")
+    @Invoker("onCreate")
     void xerion$createWorld();
 
-    @Invoker("m_269545_")
+    @Invoker("openExperimentsScreen")
     void xerion$openExperiments(WorldDataConfiguration configuration);
 
-    @Invoker("m_267734_")
+    @Invoker("openDataPackSelectionScreen")
     void xerion$openDataPacks(WorldDataConfiguration configuration);
 }

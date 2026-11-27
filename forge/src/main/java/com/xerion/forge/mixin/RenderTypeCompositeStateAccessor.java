@@ -27,6 +27,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(RenderType.CompositeState.class)
 public interface RenderTypeCompositeStateAccessor {
-    @Accessor("f_110576_")
+    @Accessor("textureState")
     RenderStateShard.EmptyTextureStateShard xerion$getTextureState();
 }

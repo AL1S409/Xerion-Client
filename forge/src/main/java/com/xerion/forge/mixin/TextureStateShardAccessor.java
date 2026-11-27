@@ -29,6 +29,6 @@ import java.util.Optional;
 
 @Mixin(RenderStateShard.TextureStateShard.class)
 public interface TextureStateShardAccessor {
-    @Accessor("f_110328_")
+    @Accessor("texture")
     Optional<ResourceLocation> xerion$getTexture();
 }

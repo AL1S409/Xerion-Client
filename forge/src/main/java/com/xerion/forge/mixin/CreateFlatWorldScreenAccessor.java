@@ -10,9 +10,9 @@ import java.util.function.Consumer;
 
 @Mixin(CreateFlatWorldScreen.class)
 public interface CreateFlatWorldScreenAccessor {
-    @Accessor("f_95814_")
+    @Accessor("parent")
     CreateWorldScreen xerion$getParent();
 
-    @Accessor("f_95815_")
+    @Accessor("applySettings")
     Consumer<FlatLevelGeneratorSettings> xerion$getApplySettings();
 }

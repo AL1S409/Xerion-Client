@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Connection.class)
 abstract class ConnectionMixin {
-    @Inject(method = "m_129512_(Lnet/minecraft/network/protocol/Packet;)V", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "send(Lnet/minecraft/network/protocol/Packet;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$captureBlinkPacket(Packet<?> packet, CallbackInfo ci) {
         if (StuckService.captureOutbound(packet)) {
             ci.cancel();
@@ -85,7 +85,7 @@ abstract class ConnectionMixin {
         DisablerService.maybeSendMiniBloxPayload(packet);
     }
 
-    @Inject(method = "m_129512_(Lnet/minecraft/network/protocol/Packet;)V", at = @At("TAIL"), require = 0)
+    @Inject(method = "send(Lnet/minecraft/network/protocol/Packet;)V", at = @At("TAIL"), require = 0)
     private void xerion$afterMovementSent(Packet<?> packet, CallbackInfo ci) {
         ScaffoldSilenceTellyService.onMovementSent(packet);
         NoFallWatchdogService.onMovementSent(packet);

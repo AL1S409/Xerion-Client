@@ -6,10 +6,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(LocalPlayer.class)
 public interface LocalPlayerAccessor {
-    // net.minecraft.client.player.LocalPlayer#positionReminder -> SRG f_108604_
-    @Accessor("f_108604_")
+    // Remapped to SRG for production by xerion.forge.refmap.json.
+    @Accessor("positionReminder")
     int xerion$positionReminder();
 
-    @Accessor("f_108604_")
+    @Accessor("positionReminder")
     void xerion$setPositionReminder(int value);
 }

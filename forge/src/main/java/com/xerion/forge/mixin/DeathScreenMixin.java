@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(DeathScreen.class)
 abstract class DeathScreenMixin {
-    @Inject(method = "m_7856_", at = @At("TAIL"), require = 0)
+    @Inject(method = "init", at = @At("TAIL"), require = 0)
     private void xerion$autoRespawn(CallbackInfo ci) {
         if (!VisualSettings.autoRespawnEnabled()) {
             return;

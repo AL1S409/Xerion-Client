@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(WorldSelectionList.class)
 public abstract class WorldSelectionListMixin {
     @Redirect(
-            method = "m_233213_",
+            method = "loadLevels",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/worldselection/CreateWorldScreen;m_232896_(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V"),
+                    target = "Lnet/minecraft/client/gui/screens/worldselection/CreateWorldScreen;openFresh(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V"),
             require = 0
     )
     private void xerion$openCreateWorldAsync(Minecraft minecraft, Screen lastScreen) {

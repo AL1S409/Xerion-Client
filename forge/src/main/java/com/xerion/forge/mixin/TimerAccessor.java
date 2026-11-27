@@ -7,13 +7,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(Timer.class)
 public interface TimerAccessor {
-    // f_92521_ is `private final float` in 1.20.1; @Mutable makes Mixin strip ACC_FINAL from the
+    // msPerTick is `private final float` in 1.20.1; @Mutable makes Mixin strip ACC_FINAL from the
     // target field when it generates this setter, otherwise the generated putfield throws
     // IllegalAccessError at runtime (writing a final field outside <init>).
     @Mutable
-    @Accessor("f_92521_")
+    @Accessor("msPerTick")
     void xerion$setMsPerTick(float value);
 
-    @Accessor("f_92521_")
+    @Accessor("msPerTick")
     float xerion$msPerTick();
 }

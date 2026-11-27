@@ -35,7 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
 abstract class LevelRendererMixin {
-    @Inject(method = "m_109703_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$cancelWeatherRender(LightTexture lightTexture, float partialTick,
                                                        double cameraX, double cameraY, double cameraZ,
                                                        CallbackInfo ci) {
@@ -44,9 +44,9 @@ abstract class LevelRendererMixin {
         }
     }
 
-    @Redirect(method = "m_109703_",
+    @Redirect(method = "renderSnowAndRain",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/biome/Biome;m_264600_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;"),
+                    target = "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;"),
             require = 0)
     private Biome.Precipitation xerion$filterWeatherRenderType(Biome biome, BlockPos pos) {
         Biome.Precipitation precipitation = biome.getPrecipitationAt(pos);
@@ -59,14 +59,14 @@ abstract class LevelRendererMixin {
         return precipitation;
     }
 
-    @Inject(method = "m_109693_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "tickRain", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$cancelWeatherParticlesAndSounds(Camera camera, CallbackInfo ci) {
         if (NoWeatherService.hideRain()) {
             ci.cancel();
         }
     }
 
-    @Inject(method = "m_234310_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "doesMobEffectBlockSky", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$allowSkyWithBlindness(Camera camera, CallbackInfoReturnable<Boolean> cir) {
         if (camera.getEntity() instanceof LivingEntity livingEntity
                 && AntiBlindnessService.hideBlindnessOrDarkness(livingEntity)) {

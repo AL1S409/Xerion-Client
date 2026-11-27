@@ -27,6 +27,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(PostPass.class)
 public interface PostPassAccessor {
-    @Invoker("m_110074_")
+    @Invoker("getEffect")
     EffectInstance xerion$getEffect();
 }

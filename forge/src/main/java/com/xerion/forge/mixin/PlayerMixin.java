@@ -43,14 +43,14 @@ abstract class PlayerMixin {
     private static final double SAFE_WALK_GROUND_PROBE = 0.08D;
 
     @Shadow
-    protected abstract boolean m_36343_();
+    protected abstract boolean isStayingOnGroundSurface();
 
     @Shadow
-    private boolean m_36386_() {
+    private boolean isAboveGround() {
         throw new AssertionError();
     }
 
-    @Inject(method = "m_5763_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "maybeBackOffFromEdge", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$safeWalk(Vec3 movement, MoverType moverType, CallbackInfoReturnable<Vec3> cir) {
         Player player = (Player) (Object) this;
         if (!(player instanceof LocalPlayer localPlayer)) {
@@ -78,7 +78,7 @@ abstract class PlayerMixin {
         }
     }
 
-    @Inject(method = "m_5706_", at = @At("RETURN"), require = 0)
+    @Inject(method = "attack", at = @At("RETURN"), require = 0)
     private void xerion$keepSprintAfterAttack(Entity target, CallbackInfo ci) {
         Player player = (Player) (Object) this;
         if (!(player instanceof LocalPlayer localPlayer)) {
@@ -100,14 +100,14 @@ abstract class PlayerMixin {
         localPlayer.setDeltaMovement(localPlayer.getDeltaMovement().multiply(factor, 1.0D, factor));
     }
 
-    @Inject(method = "m_36399_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "causeFoodExhaustion", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$preventFoodExhaustion(float exhaustion, CallbackInfo ci) {
         if (VisualSettings.antiHungerEnabled()) {
             ci.cancel();
         }
     }
 
-    @Inject(method = "m_36281_(Lnet/minecraft/world/level/block/state/BlockState;)F",
+    @Inject(method = "getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;)F",
             at = @At("RETURN"), cancellable = true, require = 0)
     private void xerion$fastBreakSpeed(BlockState state, CallbackInfoReturnable<Float> cir) {
         if ((Object) this == Minecraft.getInstance().player) {
@@ -115,25 +115,25 @@ abstract class PlayerMixin {
         }
     }
 
-    @Redirect(method = "m_5763_",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;m_36343_()Z"),
+    @Redirect(method = "maybeBackOffFromEdge",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isStayingOnGroundSurface()Z"),
             require = 0)
     private boolean xerion$safeWalkStayingOnGroundSurface(Player player) {
         if (safeWalkActive(player)) {
             return true;
         }
-        boolean result = m_36343_();
+        boolean result = isStayingOnGroundSurface();
         return result;
     }
 
-    @Redirect(method = "m_5763_",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;m_36386_()Z"),
+    @Redirect(method = "maybeBackOffFromEdge",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isAboveGround()Z"),
             require = 0)
     private boolean xerion$safeWalkAboveGround(Player player) {
         if (safeWalkActive(player)) {
             return true;
         }
-        boolean result = m_36386_();
+        boolean result = isAboveGround();
         return result;
     }
 

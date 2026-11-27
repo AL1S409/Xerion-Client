@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ClientLevel.class)
 abstract class ClientLevelMixin {
-    @Redirect(method = "m_104639_(Lnet/minecraft/world/entity/Entity;)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;m_8119_()V"),
+    @Redirect(method = "tickNonPassenger(Lnet/minecraft/world/entity/Entity;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;tick()V"),
             require = 0)
     private void xerion$skipPlayerTick(Entity entity) {
         if (entity == Minecraft.getInstance().player && SkipTickService.consumeSkipTick()) {

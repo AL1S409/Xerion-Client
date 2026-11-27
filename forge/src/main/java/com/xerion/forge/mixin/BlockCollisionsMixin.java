@@ -58,7 +58,7 @@ abstract class BlockCollisionsMixin {
 
     @Redirect(method = "computeNext",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/BlockGetter;m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"),
+                    target = "Lnet/minecraft/world/level/BlockGetter;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"),
             require = 0)
     private BlockState xerion$phaseNoClipCollision(BlockGetter blockGetter, BlockPos blockPos) {
         BlockState state = blockGetter.getBlockState(blockPos);

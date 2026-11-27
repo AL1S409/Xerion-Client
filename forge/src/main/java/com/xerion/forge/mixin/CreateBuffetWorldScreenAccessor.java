@@ -12,15 +12,15 @@ import java.util.function.Consumer;
 
 @Mixin(CreateBuffetWorldScreen.class)
 public interface CreateBuffetWorldScreenAccessor {
-    @Accessor("f_95743_")
+    @Accessor("parent")
     Screen xerion$getParent();
 
-    @Accessor("f_95744_")
+    @Accessor("applySettings")
     Consumer<Holder<Biome>> xerion$getApplySettings();
 
-    @Accessor("f_95745_")
+    @Accessor("biomes")
     Registry<Biome> xerion$getBiomes();
 
-    @Accessor("f_95747_")
+    @Accessor("biome")
     Holder<Biome> xerion$getBiome();
 }

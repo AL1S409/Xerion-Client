@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 abstract class GuiMixin {
-    @Inject(method = "m_280155_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "renderTextureOverlay", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hidePumpkinOverlay(GuiGraphics graphics, ResourceLocation texture, float alpha,
                                                       CallbackInfo ci) {
         if (AmbienceService.hidePumpkinOverlay(texture)) {
@@ -38,7 +38,7 @@ abstract class GuiMixin {
         }
     }
 
-    @Inject(method = "m_280379_", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "renderPortalOverlay", at = @At("HEAD"), cancellable = true, require = 0)
     private void xerion$hidePortalOverlay(GuiGraphics graphics, float alpha, CallbackInfo ci) {
         if (AmbienceService.hidePortalOverlay()) {
             ci.cancel();

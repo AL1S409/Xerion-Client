@@ -38,7 +38,7 @@ public abstract class ChatScreenMixin {
     private static Field xerion$inputField;
     private static Field xerion$suggestionsField;
 
-    @Inject(method = "m_88315_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void xerion$renderBetterChatInput(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
                                                          CallbackInfo ci) {
         if (!VisualSettings.betterChatEnabled()) {

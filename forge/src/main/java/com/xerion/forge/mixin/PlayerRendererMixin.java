@@ -44,7 +44,7 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         super(context, model, shadowRadius);
     }
 
-    @Inject(method = "m_117818_", at = @At("RETURN"), require = 0)
+    @Inject(method = "setModelProperties", at = @At("RETURN"), require = 0)
     private void xerion$applyKillAuraBlockPose(AbstractClientPlayer player, CallbackInfo ci) {
         HumanoidModel<AbstractClientPlayer> model = ((PlayerRenderer) (Object) this).getModel();
         if (KillAuraBlockAnimation.shouldApplyThirdPerson(player, HumanoidArm.RIGHT)) {
@@ -55,8 +55,8 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         }
     }
 
-    @ModifyArg(method = "m_117775_", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/renderer/MultiBufferSource;m_6299_(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"),
+    @ModifyArg(method = "renderHand", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"),
             index = 0, require = 0)
     private RenderType xerion$replaceFirstPersonArmRenderType(RenderType original) {
         if (Minecraft.getInstance().player == null) {
@@ -65,7 +65,7 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         return LocalVisualChams.replaceArmRenderType(original, Minecraft.getInstance().player.getSkinTextureLocation());
     }
 
-    @Inject(method = "m_117770_", at = @At("HEAD"), require = 0)
+    @Inject(method = "renderRightHand", at = @At("HEAD"), require = 0)
     private void xerion$beginRightArmChams(PoseStack poseStack,
                                                      MultiBufferSource buffer,
                                                      int light,
@@ -74,7 +74,7 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         LocalVisualChams.beginFirstPersonArms();
     }
 
-    @Inject(method = "m_117770_", at = @At("RETURN"), require = 0)
+    @Inject(method = "renderRightHand", at = @At("RETURN"), require = 0)
     private void xerion$endRightArmChams(PoseStack poseStack,
                                                    MultiBufferSource buffer,
                                                    int light,
@@ -83,7 +83,7 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         LocalVisualChams.endFirstPersonArms();
     }
 
-    @Inject(method = "m_117813_", at = @At("HEAD"), require = 0)
+    @Inject(method = "renderLeftHand", at = @At("HEAD"), require = 0)
     private void xerion$beginLeftArmChams(PoseStack poseStack,
                                                     MultiBufferSource buffer,
                                                     int light,
@@ -92,7 +92,7 @@ abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPl
         LocalVisualChams.beginFirstPersonArms();
     }
 
-    @Inject(method = "m_117813_", at = @At("RETURN"), require = 0)
+    @Inject(method = "renderLeftHand", at = @At("RETURN"), require = 0)
     private void xerion$endLeftArmChams(PoseStack poseStack,
                                                   MultiBufferSource buffer,
                                                   int light,

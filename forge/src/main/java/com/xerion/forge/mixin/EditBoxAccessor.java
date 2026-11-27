@@ -9,31 +9,31 @@ import javax.annotation.Nullable;
 
 @Mixin(EditBox.class)
 public interface EditBoxAccessor {
-    @Accessor("f_94100_")
+    @Accessor("displayPos")
     int xerion$getDisplayPos();
 
-    @Accessor("f_94101_")
+    @Accessor("cursorPos")
     int xerion$getCursorPos();
 
-    @Accessor("f_94102_")
+    @Accessor("highlightPos")
     int xerion$getHighlightPos();
 
-    @Accessor("f_94095_")
+    @Accessor("frame")
     int xerion$getFrame();
 
-    @Accessor("f_94094_")
+    @Accessor("maxLength")
     int xerion$getMaxLength();
 
-    @Accessor("f_94098_")
+    @Accessor("isEditable")
     boolean xerion$isEditable();
 
-    @Accessor("f_94103_")
+    @Accessor("textColor")
     int xerion$getTextColor();
 
-    @Accessor("f_94104_")
+    @Accessor("textColorUneditable")
     int xerion$getTextColorUneditable();
 
     @Nullable
-    @Accessor("f_256828_")
+    @Accessor("hint")
     Component xerion$getHint();
 }
